@@ -1,0 +1,10 @@
+^E:\STUDY\NEW\作业四打包\作业四最终\X86\CMAKELISTS.TXT
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SE:/study/new/作业四打包/作业四最终/x86 -BE:/study/new/作业四打包/作业四最终/x86/build-fixed --check-stamp-file E:/study/new/作业四打包/作业四最终/x86/build-fixed/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

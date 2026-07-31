@@ -1,0 +1,10 @@
+^E:\STUDY\NEW\作业四打包\作业四最终\X86\BUILD-FIXED\CMAKEFILES\4490875D3910569D27D5E2DECCB53F4E\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SE:/study/new/作业四打包/作业四最终/x86 -BE:/study/new/作业四打包/作业四最终/x86/build-fixed --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file E:/study/new/作业四打包/作业四最终/x86/build-fixed/sm3_x86.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

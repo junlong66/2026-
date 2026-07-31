@@ -1,0 +1,43 @@
+=== CPU and instruction-set information ===
+CPU: Apple M2
+Architecture: ARM64 (AArch64)
+NEON: YES (ARM64 baseline)
+
+=== Correctness verification ===
+[Baseline standard vectors]
+  [PASS] empty string
+  [PASS] abc
+  [PASS] abcd x 16
+[ARM64 NEON standard vectors]
+  [PASS] empty string
+  [PASS] abc
+  [PASS] abcd x 16
+  [PASS] 13 boundary-length differential tests
+  [PASS] Three standard test vectors passed
+Result: 7/7 passed
+
+=== Six performance tests ===
+Message length: 64 B
+  Baseline           112.55 MB/s     8.473 ns/B
+  ARM64 NEON         126.54 MB/s     7.537 ns/B
+  Speedup: 1.12x
+Message length: 256 B
+  Baseline           193.35 MB/s     4.932 ns/B
+  ARM64 NEON         200.73 MB/s     4.751 ns/B
+  Speedup: 1.04x
+Message length: 1024 B
+  Baseline           227.32 MB/s     4.195 ns/B
+  ARM64 NEON         234.64 MB/s     4.064 ns/B
+  Speedup: 1.03x
+Message length: 4096 B
+  Baseline           238.56 MB/s     3.998 ns/B
+  ARM64 NEON         243.94 MB/s     3.909 ns/B
+  Speedup: 1.02x
+Message length: 16384 B
+  Baseline           241.54 MB/s     3.948 ns/B
+  ARM64 NEON         252.15 MB/s     3.782 ns/B
+  Speedup: 1.04x
+Message length: 65536 B
+  Baseline           240.70 MB/s     3.962 ns/B
+  ARM64 NEON         244.26 MB/s     3.904 ns/B
+  Speedup: 1.01x

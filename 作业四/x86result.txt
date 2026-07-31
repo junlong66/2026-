@@ -1,0 +1,44 @@
+=== CPU and instruction-set information ===
+CPU: 13th Gen Intel(R) Core(TM) i9-13900HX
+AVX2: YES
+BMI2: YES
+
+=== Correctness verification ===
+[Baseline standard vectors]
+  [PASS] empty string
+  [PASS] abc
+  [PASS] abcd x 16
+[AVX2/BMI2 standard vectors]
+  [PASS] empty string
+  [PASS] abc
+  [PASS] abcd x 16
+  [PASS] 13 boundary-length differential tests
+  [PASS] AVX2 x4 boundary test (13 lengths x 4 lanes)
+  [PASS] Three standard test vectors passed
+Result: 7/7 passed
+
+=== Six performance tests ===
+Message length: 64 B
+  Baseline           175.84 MB/s     5.424 ns/B
+  AVX2/BMI2 x4       318.93 MB/s     2.990 ns/B
+  Speedup: 1.81x
+Message length: 256 B
+  Baseline           283.47 MB/s     3.364 ns/B
+  AVX2/BMI2 x4       568.25 MB/s     1.678 ns/B
+  Speedup: 2.00x
+Message length: 1024 B
+  Baseline           337.95 MB/s     2.822 ns/B
+  AVX2/BMI2 x4       700.21 MB/s     1.362 ns/B
+  Speedup: 2.07x
+Message length: 4096 B
+  Baseline           353.72 MB/s     2.696 ns/B
+  AVX2/BMI2 x4       741.18 MB/s     1.287 ns/B
+  Speedup: 2.10x
+Message length: 16384 B
+  Baseline           356.51 MB/s     2.675 ns/B
+  AVX2/BMI2 x4       591.79 MB/s     1.612 ns/B
+  Speedup: 1.66x
+Message length: 65536 B
+  Baseline           341.15 MB/s     2.795 ns/B
+  AVX2/BMI2 x4       585.48 MB/s     1.629 ns/B
+  Speedup: 1.72x
